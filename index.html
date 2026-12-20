@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>MedTap — Chạm nhẹ chỗ đau. Để MedTap nói thay.</title>
+  <meta name="description" content="Chọn vùng đau trên màn hình để ghép câu và đọc thành tiếng. Dùng trọn vẹn khi mất mạng, mọi dữ liệu luôn ở riêng trên máy.">
+  <link rel="icon" type="image/png" href="assets/photos/full.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Anti-FOUC: Light Mode mặc định, ưu tiên lựa chọn đã lưu trong localStorage -->
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = window.localStorage.getItem('medtap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        }
+      } catch (_) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js-ready');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=20261220">
+</head>
+<body>
+  <!-- ======================================================================
+       A. HEADER CỐ ĐỊNH
+       ====================================================================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="MedTap — về đầu trang">
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <img class="brand-logo brand-logo--for-light" src="assets/photos/dark.png" alt="" width="40" height="40" decoding="async">
+          <img class="brand-logo brand-logo--for-dark" src="assets/photos/light.png" alt="" width="40" height="40" decoding="async">
+        </span>
+        <span class="brand-name">MedTap</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Điều hướng chính">
+        <a href="#top">Tổng quan</a>
+        <a href="#features">Tính năng</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Chuyển sang giao diện tối"
+          title="Đổi giao diện sáng / tối"
+        >
+          <!-- Icon Mặt trăng (hiển thị khi ở Light Mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Icon Mặt trời (hiển thị khi ở Dark Mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         B. HERO
+         ==================================================================== -->
+    <section class="hero" aria-label="Giới thiệu MedTap">
+      <div class="container hero-copy">
+        <h1 class="hero-title">
+          <span class="hero-title-accent">Chạm nhẹ chỗ đau.</span>
+          <span class="hero-title-main">Để MedTap nói thay.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Chọn vùng đau trên màn hình để ghép câu và đọc thành tiếng.<br class="hero-desc-break">
+          Dùng trọn vẹn khi mất mạng, mọi dữ liệu luôn ở riêng trên máy.
+        </p>
+
+        <div class="hero-cta-group" id="hero-cta">
+          <!-- TODO: gắn link APK thật -->
+          <a class="btn btn--primary" href="#closing-cta">Tải bản Android (APK)</a>
+          <!-- TODO: gắn link GitHub thật -->
+          <a class="btn btn--secondary" href="#site-footer">Xem mã nguồn GitHub</a>
+        </div>
+      </div>
+
+      <div class="container container--wide">
+        <!--
+          HERO VISUAL CARD — Logo MedTap tương tác trên nền nét vẽ tay uốn lượn
+          Sau này nếu muốn thay bằng video Remotion, thay nội dung bên trong #heroStage bằng:
+          <video class="hero-stage-video" src="assets/videos/medtap-v4-backdrop.mp4" autoplay muted loop playsinline></video>
+        -->
+        <div class="hero-stage is-in-view" id="heroStage">
+          <!-- Lớp nền SVG cố định 4 góc: 4 đường cong mềm kiểu Helium, chừa trống vùng trung tâm quanh logo -->
+          <svg
+            class="hero-scribble-bg"
+            viewBox="0 0 1200 460"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <!-- Nét 1 (Trên-Trái): lượn từ mép trái lên mép trên -->
+            <path
+              class="hero-scribble-path hero-scribble-path--1"
+              pathLength="100"
+              stroke-width="20"
+              d="M -24 238 C 44 218, 86 122, 168 144 C 242 164, 248 68, 336 44 C 358 38, 370 18, 376 -16"
+            />
+            <!-- Nét 2 (Trên-Phải): lượn mềm ở góc trên bên phải -->
+            <path
+              class="hero-scribble-path hero-scribble-path--2"
+              pathLength="100"
+              stroke-width="22"
+              d="M 824 -18 C 840 48, 896 96, 976 74 C 1052 54, 1068 158, 1148 134 C 1184 124, 1208 164, 1228 192"
+            />
+            <!-- Nét 3 (Dưới-Trái): lượn mềm dọc góc dưới bên trái -->
+            <path
+              class="hero-scribble-path hero-scribble-path--3"
+              pathLength="100"
+              stroke-width="18"
+              d="M -24 294 C 48 338, 112 292, 164 352 C 212 408, 286 356, 338 408 C 358 428, 368 450, 378 480"
+            />
+            <!-- Nét 4 (Dưới-Phải): lượn từ mép dưới sang mép phải -->
+            <path
+              class="hero-scribble-path hero-scribble-path--4"
+              pathLength="100"
+              stroke-width="20"
+              d="M 828 480 C 852 414, 916 364, 988 386 C 1062 408, 1084 304, 1164 328 C 1192 336, 1212 294, 1230 258"
+            />
+          </svg>
+
+          <!-- Logo MedTap trung tâm (rung nhẹ tự chạy + nhảy khi bấm) -->
+          <button type="button" class="hero-logo-btn" id="heroLogoBtn" aria-label="MedTap">
+            <span class="hero-logo-sway" aria-hidden="true">
+              <img
+                class="hero-logo-img"
+                src="assets/photos/full.png"
+                alt=""
+                width="176"
+                height="176"
+                decoding="async"
+                draggable="false"
+              >
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         C. ĐOẠN CHUYỂN NHỊP GIỮA TRANG
+         ==================================================================== -->
+    <section class="bridge" aria-label="Tổng quan">
+      <div class="container bridge-inner" data-reveal>
+        <h2 class="bridge-title">
+          Thiết kế cho những lúc<br>
+          <span class="text-accent">khó nói thành lời.</span>
+        </h2>
+        <p class="bridge-desc">
+          Mở lên là chạm dùng ngay tại phòng khám hoặc nhà thuốc, không cần tài khoản hay sóng mạng.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         D. CHUỖI 4 HÀNG TÍNH NĂNG XEN KẼ TRÁI / PHẢI
+         ==================================================================== -->
+    <section class="features" id="features" aria-label="Tính năng chính của MedTap">
+      <div class="container container--wide">
+
+        <!-- Hàng 1 (Chữ trái — Card phải): Miễn phí hoàn toàn. -->
+        <article class="feature-row" id="feature-free" data-reveal>
+          <div class="feature-copy">
+            <h3 class="feature-title">Miễn phí<br>hoàn toàn.</h3>
+            <p class="feature-desc">
+              Không quảng cáo chen ngang, không gói nâng cấp hay chi phí ẩn. Toàn bộ tính năng luôn mở sẵn cho mọi người.
+            </p>
+          </div>
+
+          <div class="feature-video-frame">
+            <video
+              class="feature-video is-light"
+              src="assets/videos/MedTapFreeCard-Light.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa MedTap miễn phí 0đ không quảng cáo"
+            ></video>
+            <video
+              class="feature-video is-dark"
+              src="assets/videos/MedTapFreeCard-Dark.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa MedTap miễn phí 0đ không quảng cáo"
+            ></video>
+          </div>
+        </article>
+
+        <!-- Hàng 2 (Card trái — Chữ phải): Mất sóng vẫn chạy mượt. -->
+        <article class="feature-row feature-row--reverse" id="feature-offline" data-reveal>
+          <div class="feature-copy">
+            <h3 class="feature-title">Mất sóng vẫn<br>chạy mượt.</h3>
+            <p class="feature-desc">
+              Từ phòng khám đông đúc đến tầng hầm mất tín hiệu, ứng dụng vẫn mở và hoạt động ổn định mà không cần Wi-Fi hay 4G.
+            </p>
+          </div>
+
+          <div class="feature-video-frame">
+            <video
+              class="feature-video is-light"
+              src="assets/videos/MedTapOfflineCard-Light.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa MedTap hoạt động ngoại tuyến khi mất sóng"
+            ></video>
+            <video
+              class="feature-video is-dark"
+              src="assets/videos/MedTapOfflineCard-Dark.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa MedTap hoạt động ngoại tuyến khi mất sóng"
+            ></video>
+          </div>
+        </article>
+
+        <!-- Hàng 3 (Chữ trái — Card phải): Thiết lập trong vài giây. -->
+        <article class="feature-row" id="feature-instant" data-reveal>
+          <div class="feature-copy">
+            <h3 class="feature-title">Thiết lập trong<br>vài giây.</h3>
+            <p class="feature-desc">
+              Chỉ cần thiết lập nhanh một lần trên máy, không bắt tạo tài khoản hay xác minh email rườm rà.
+            </p>
+          </div>
+
+          <div class="feature-video-frame">
+            <video
+              class="feature-video is-light"
+              src="assets/videos/MedTapSetupCard-Light.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa thiết lập nhanh MedTap không cần tài khoản"
+            ></video>
+            <video
+              class="feature-video is-dark"
+              src="assets/videos/MedTapSetupCard-Dark.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa thiết lập nhanh MedTap không cần tài khoản"
+            ></video>
+          </div>
+        </article>
+
+        <!-- Hàng 4 (Card trái — Chữ phải): Lưu trọn bộ cục bộ trên máy. -->
+        <article class="feature-row feature-row--reverse" id="feature-local" data-reveal>
+          <div class="feature-copy">
+            <h3 class="feature-title">Lưu trọn bộ<br>cục bộ trên máy.</h3>
+            <p class="feature-desc">
+              Bản đồ cơ thể, nhà thuốc, vật tư và lịch sử được lưu mã hóa ngay trên máy. Dù mất sóng tại phòng khám đông đúc hay tầng hầm, toàn bộ công cụ và dữ liệu vẫn mở dùng ngay.
+            </p>
+          </div>
+
+          <div class="feature-video-frame">
+            <video
+              class="feature-video is-light"
+              src="assets/videos/MedTapLocalCard-Light.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa dữ liệu MedTap lưu trọn bộ cục bộ trên máy"
+            ></video>
+            <video
+              class="feature-video is-dark"
+              src="assets/videos/MedTapLocalCard-Dark.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Minh họa dữ liệu MedTap lưu trọn bộ cục bộ trên máy"
+            ></video>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         E. CÂU HỎI THƯỜNG GẶP (FAQ)
+         ==================================================================== -->
+    <section class="faq" id="faq" aria-label="Câu hỏi thường gặp">
+      <div class="container container--faq">
+        <h2 class="section-title faq-heading" data-reveal>Câu hỏi thường gặp</h2>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+              <span>MedTap có cần kết nối Internet để sử dụng không?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq-panel-inner">
+                <p>Không. Toàn bộ bản đồ cơ thể, ghép câu, giọng đọc trên thiết bị và màn hình khẩn cấp SOS đều hoạt động 100% ngoại tuyến ngay trên điện thoại.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+              <span>Dữ liệu sức khỏe của tôi được lưu ở đâu?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq-panel-inner">
+                <p>Mọi hồ sơ, ghi chú và lịch sử giao tiếp được lưu cục bộ mã hóa ngay trên thiết bị của bạn. MedTap không yêu cầu đăng nhập và không gửi dữ liệu lên máy chủ bên ngoài.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+              <span>MedTap có miễn phí hoàn toàn và có quảng cáo không?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="faq-panel-inner">
+                <p>MedTap miễn phí hoàn toàn, không quảng cáo, không gói trả phí và không yêu cầu tạo tài khoản.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+              <span>MedTap có thay thế việc chẩn đoán của bác sĩ không?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="faq-panel-inner">
+                <p>Không. MedTap là công cụ hỗ trợ giao tiếp y tế hai chiều giúp bệnh nhân mô tả triệu chứng rõ ràng và trao đổi nhanh với bác sĩ hoặc dược sĩ, không thay thế chẩn đoán hay chỉ định chuyên môn.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+              <span>Tôi có thể cài đặt MedTap trên thiết bị nào?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 7.5 5 5 5-5"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div class="faq-panel-inner">
+                <p>Hiện tại MedTap cung cấp bản cài đặt cho điện thoại Android dưới dạng tệp APK để cài trực tiếp và dùng ngay ngoại tuyến.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         F. NHỊP KẾT GỌN (#closing-cta)
+         ==================================================================== -->
+    <section class="closing-cta" id="closing-cta" aria-label="Tải xuống MedTap">
+      <div class="container closing-inner" data-reveal>
+        <img
+          class="closing-app-icon"
+          src="assets/photos/full.png"
+          alt="Biểu tượng ứng dụng MedTap"
+          width="148"
+          height="148"
+          decoding="async"
+        >
+        <h2 class="closing-title">Sẵn sàng dùng thử MedTap</h2>
+        <p class="closing-desc">
+          Cài đặt trực tiếp qua tệp APK hoặc xem toàn bộ mã nguồn mở.
+        </p>
+        <div class="closing-cta-group">
+          <!-- TODO: gắn link APK thật -->
+          <a class="btn btn--primary" href="#closing-cta">Tải bản Android (APK)</a>
+          <!-- TODO: gắn link GitHub thật -->
+          <a class="btn btn--secondary" href="#site-footer">Xem mã nguồn GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       G. FOOTER TỐI GIẢN (1 HÀNG CHÍNH + 1 DÒNG LƯU Ý)
+       ====================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container container--wide">
+      <div class="footer-main">
+        <div class="footer-left">
+          <span class="brand-logo-wrap brand-logo-wrap--footer" aria-hidden="true">
+            <img class="brand-logo brand-logo--for-light" src="assets/photos/dark.png" alt="" width="24" height="24" decoding="async">
+            <img class="brand-logo brand-logo--for-dark" src="assets/photos/light.png" alt="" width="24" height="24" decoding="async">
+          </span>
+          <span>MedTap © 2026</span>
+        </div>
+
+        <div class="footer-right">
+          <!-- TODO: gắn link GitHub thật -->
+          <a href="#site-footer">Mã nguồn GitHub</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>Quyền riêng tư cục bộ</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>Việt Nam</span>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">
+        MedTap hỗ trợ giao tiếp y tế hai chiều, không thay thế chẩn đoán hay chỉ định chuyên môn của bác&nbsp;sĩ.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING STICKY CTA DOCK (kính mờ bo pill)
+       ====================================================================== -->
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <!-- TODO: gắn link APK thật -->
+    <a class="btn btn--primary" href="#closing-cta" tabindex="-1">Tải bản Android (APK)</a>
+    <!-- TODO: gắn link GitHub thật -->
+    <a class="btn btn--secondary" href="#site-footer" tabindex="-1">Xem mã nguồn GitHub</a>
+  </div>
+
+  <script src="app.js?v=20261220" defer></script>
+</body>
+</html>
